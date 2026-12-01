@@ -1,0 +1,45 @@
+Tools: ['check_stock', 'search_items', 'list_expiring', 'price_quote', 'record_sale']
+Resources: ['stock://summary']
+Prompts: ['restock_report']
+
+check_stock({"item": "amoxicillin", "strength": "500mg"})
+  -> { "item": "Amoxicillin", "strength": "500mg", "form": "capsules (pack of 21)", "quantity": "40", "unit_price_ghs": "35.00", "expiry_date": "2027-12-17" }
+
+check_stock({"item": "insulin"})
+  -> [] (no match)
+
+search_items({"query": "inhaler"})
+  -> { "item": "Salbutamol", "strength": "100mcg", "form": "inhaler", "quantity": "14", "unit_price_ghs": "45.00", "expiry_date": "2027-04-21" }
+
+list_expiring({"days": 30})
+  -> { "item": "Hydrocortisone", "strength": "1%", "form": "cream (15g)", "quantity": "22", "unit_price_ghs": "14.00", "expiry_date": "2026-11-17", "days_left": -7, "expired": true } { "item": "Ciprofloxacin", "strength": "500mg", "form": "tablets (pack of 10)", "quantity": "25", "unit_price_ghs": "24.00", "expiry_date": "2026-11-27", "days_left": 3, "expired": false } { "item": "Paracetamol", "strength": "120mg/5ml", "form": "syrup (100ml)", "quantity": "30", "unit_price_ghs": "15.00", "expiry_date": "2026-12-07", "days_left": 13, "expired": false } { "item": "Oral Rehydration Salts", "strength": "20.5g", "form": "sachet", "quantity": "200", "unit_price_ghs": "2.50", "expiry_date": "2026-12-12", "days_left": 18, "expired": false }
+
+price_quote({"item": "paracetamol", "strength": "500mg", "qty": 2})
+  -> { "ok": true, "item": "Paracetamol", "strength": "500mg", "form": "tablets (pack of 24)", "qty": 2, "unit_price_ghs": 8.0, "total_ghs": 16.0, "in_stock": 150, "enough_stock": true }
+
+price_quote({"item": "paracetamol", "strength": "", "qty": 2})
+  -> { "ok": false, "error": "item='paracetamol' strength='' matches 2 products: Paracetamol 500mg (tablets (pack of 24)); Paracetamol 120mg/5ml (syrup (100ml)). Ask the user which one and give the exact strength." }
+
+record_sale({"item": "Artemether-Lumefantrine", "strength": "80/480mg", "qty": 20})
+  -> { "ok": false, "error": "Sale refused: only 8 pack(s) of Artemether-Lumefantrine 80/480mg tablets (pack of 6) in stock, cannot sell 20. Stock unchanged." }
+
+record_sale({"item": "Amlodipine", "strength": "10mg", "qty": 1})
+  -> { "ok": false, "error": "Sale refused: only 0 pack(s) of Amlodipine 10mg tablets (pack of 28) in stock, cannot sell 1. Stock unchanged." }
+
+record_sale({"item": "Salbutamol", "strength": "100mcg", "qty": -2})
+  -> { "ok": false, "error": "Sale refused: quantity must be positive (got -2)." }
+
+record_sale({"item": "Salbutamol", "strength": "100mcg", "qty": 0})
+  -> { "ok": false, "error": "Sale refused: quantity must be positive (got 0)." }
+
+record_sale({"item": "Amoxicillin", "strength": "", "qty": 1})
+  -> { "ok": false, "error": "Sale refused: item='Amoxicillin' strength='' matches 2 products: Amoxicillin 500mg (capsules (pack of 21)); Amoxicillin 250mg (capsules (pack of 21)). Ask the user which one and give the exact strength." }
+
+record_sale({"item": "Hydrocortisone", "strength": "1%", "qty": 1})
+  -> { "ok": false, "error": "Sale refused: Hydrocortisone 1% cream (15g) expired on 2026-11-17." }
+
+Resource stock://summary:
+Products: 20
+Total stock value: GHS 13,869.00
+Out of stock: Amlodipine 10mg
+Expiring within 60 days: Amoxicillin 250mg (2026-12-27), Paracetamol 120mg/5ml (2026-12-07), Artemether-Lumefantrine 80/480mg (2027-01-06), Oral Rehydration Salts 20.5g (2026-12-12), Ciprofloxacin 500mg (2026-11-27), Cetirizine 10mg (2027-01-10), Hydrocortisone 1% (2026-11-17)

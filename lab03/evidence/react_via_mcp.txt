@@ -1,0 +1,41 @@
+Model: groq/openai/gpt-oss-20b
+Tools discovered over MCP: ['check_stock', 'list_expiring', 'price_quote', 'record_sale', 'search_items']
+Question: Do we have amoxicillin 500mg, and what would 2 packs of it cost?
+
+--- Step 1 ---
+[recovered: model emitted a native tool call (tool_use_failed)]
+Thought: (recovered from a native tool call)
+Action: check_stock
+Action Input: {"item": "amoxicillin", "strength": "500mg"}
+Observation: {
+  "item": "Amoxicillin",
+  "strength": "500mg",
+  "form": "capsules (pack of 21)",
+  "quantity": "37",
+  "unit_price_ghs": "35.00",
+  "expiry_date": "2027-12-17"
+}
+--- Step 2 ---
+[recovered: model emitted a native tool call (tool_use_failed)]
+Thought: (recovered from a native tool call)
+Action: price_quote
+Action Input: {"item": "Amoxicillin", "strength": "500mg", "qty": 2}
+Observation: {
+  "ok": true,
+  "item": "Amoxicillin",
+  "strength": "500mg",
+  "form": "capsules (pack of 21)",
+  "qty": 2,
+  "unit_price_ghs": 35.0,
+  "total_ghs": 70.0,
+  "in_stock": 37,
+  "enough_stock": true
+}
+--- Step 3 ---
+Thought: The user asked if we have amoxicillin 500mg and the cost for 2 packs. We have it in stock and the total cost is GHS 70.00. No sale was requested, so we just provide the answer.
+
+Action: finish
+Action Input: {"answer":"Yes, we have Amoxicillin 500mg (capsules, pack of 21). 2 packs would cost GHS 70.00."}
+
+Final answer: Yes, we have Amoxicillin 500mg (capsules, pack of 21). 2 packs would cost GHS 70.00.
+Total tokens: 1153

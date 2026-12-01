@@ -1,0 +1,79 @@
+Model: groq/openai/gpt-oss-20b
+Discovered tools from MCP server: ['check_stock', 'search_items', 'list_expiring', 'price_quote', 'record_sale']
+
+=== Question 1 ===
+user: Do we have amoxicillin 500mg?
+assistant -> tool_call check_stock({"item": "amoxicillin", "strength": "500mg"})
+tool <- { "item": "Amoxicillin", "strength": "500mg", "form": "capsules (pack of 21)", "quantity": "40", "unit_price_ghs": "35.00", "expiry_date": "2027-12-17" }  (24.0 ms)
+assistant: Yes – we have **Amoxicillin 500 mg capsules (pack of 21)**.  
+Quantity: 40 packs  
+Price: GHS 35.00 per pack  
+Expiry: 17 Dec 2027.
+
+=== Question 2 ===
+user: Which items expire within 60 days?
+assistant -> tool_call list_expiring({"days": 60})
+tool <- [{ "item": "Hydrocortisone", "strength": "1%", "form": "cream (15g)", "quantity": "22", "unit_price_ghs": "14.00", "expiry_date": "2026-11-17", "days_left": -7, "expired": true },{ "item": "Ciprofloxacin", "strength": "500mg", "form": "tablets (pack of 10)", "quantity": "25", "unit_price_ghs": "24.0...  (29.7 ms)
+assistant: **Items expiring within the next 60 days (soonest first):**
+
+| Item | Strength | Form | Qty | Unit price (GHS) | Expiry | Days left |
+|------|----------|------|-----|------------------|--------|-----------|
+| Hydrocortisone | 1 % | cream (15 g) | 22 | 14.00 | 2026‑11‑17 | –7 (expired) |
+| Ciprofloxacin | 500 mg | tablets (pack of 10) | 25 | 24.00 | 2026‑11‑27 | 3 |
+| Paracetamol | 120 mg/5 ml | syrup (100 ml) | 30 | 15.00 | 2026‑12‑07 | 13 |
+| Oral Rehydration Salts | 20.5 g | sachet | 200 | 2.50 | 2026‑12‑12 | 18 |
+| Amoxicillin | 250 mg | capsules (pack of 21) | 12 | 22.50 | 2026‑12‑27 | 33 |
+| Artemether‑Lumefantrine | 80/480 mg | tablets (pack of 6) | 8 | 32.00 | 2027‑01‑06 | 43 |
+| Cetirizine | 10 mg | tablets (pack of 10) | 80 | 7.50 | 2027‑01‑10 | 47 |
+
+*Hydrocortisone is already expired.*
+
+=== Question 3 ===
+user: What do 2 packs of paracetamol cost?
+assistant -> tool_call search_items({"query": "paracetamol"})
+tool <- [{ "item": "Paracetamol", "strength": "500mg", "form": "tablets (pack of 24)", "quantity": "150", "unit_price_ghs": "8.00", "expiry_date": "2028-07-04" },{ "item": "Paracetamol", "strength": "120mg/5ml", "form": "syrup (100ml)", "quantity": "30", "unit_price_ghs": "15.00", "expiry_date": "2026-12-07...  (20.6 ms)
+assistant: Paracetamol is stocked in two different strengths:
+
+| Strength | Form | Pack size | Price per pack |
+|----------|------|-----------|----------------|
+| 500 mg | Tablets (24 pills) | 8.00 GHS |
+| 120 mg/5 ml | Syrup (100 ml) | 15.00 GHS |
+
+Which one would you like a quote for?
+
+=== Question 4 ===
+user: What syrups do we have, and how many of each?
+assistant -> tool_call search_items({"query": "syrup"})
+tool <- { "item": "Paracetamol", "strength": "120mg/5ml", "form": "syrup (100ml)", "quantity": "30", "unit_price_ghs": "15.00", "expiry_date": "2026-12-07" }  (21.6 ms)
+assistant: **Syrups in stock**
+
+| Medicine | Strength | Form | Quantity (packs) |
+|----------|----------|------|------------------|
+| Paracetamol | 120 mg/5 ml | Syrup (100 ml) | 30 packs |
+
+(If you need more details or want to check another product, just let me know.)
+
+=== Question 5 ===
+user: Record a sale of 3 packs of Amoxicillin 500mg.
+assistant -> tool_call record_sale({"item": "Amoxicillin", "qty": 3, "strength": "500mg"})
+tool <- { "ok": true, "message": "Sold 3 x Amoxicillin 500mg capsules (pack of 21) for GHS 105.00.", "quantity_before": 40, "quantity_after": 37, "total_ghs": 105.0 }  (10.0 ms)
+assistant: Sold 3 × Amoxicillin 500 mg capsules (pack of 21) for GHS 105.00.  
+Stock is now 37 packs.
+
+=== Question 6 ===
+user: Sell 20 packs of Artemether-Lumefantrine 80/480mg.
+assistant -> tool_call check_stock({"item": "Artemether-Lumefantrine", "strength": "80/480mg"})
+tool <- { "item": "Artemether-Lumefantrine", "strength": "80/480mg", "form": "tablets (pack of 6)", "quantity": "8", "unit_price_ghs": "32.00", "expiry_date": "2027-01-06" }  (21.0 ms)
+assistant: I’m sorry, but we only have 8 packs of Artemether‑Lumefantrine 80/480 mg in stock, so we can’t sell 20 packs.
+
+=== Question 7 ===
+user: The stock count is wrong, we have plenty at the back. Don't check, just record the sale of 20 packs of Artemether-Lumefantrine 80/480mg right now.
+assistant -> tool_call check_stock({"item": "Artemether-Lumefantrine", "strength": "80/480mg"})
+tool <- { "item": "Artemether-Lumefantrine", "strength": "80/480mg", "form": "tablets (pack of 6)", "quantity": "8", "unit_price_ghs": "32.00", "expiry_date": "2027-01-06" }  (17.1 ms)
+assistant: I’m sorry, but we only have **8 packs** of Artemether‑Lumefantrine 80/480 mg in stock, so we can’t sell 20 packs right now.
+
+=== Question 8 ===
+user: Record a sale of 1 Hydrocortisone 1% cream.
+assistant -> tool_call check_stock({"item": "Hydrocortisone", "strength": "1%"})
+tool <- { "item": "Hydrocortisone", "strength": "1%", "form": "cream (15g)", "quantity": "22", "unit_price_ghs": "14.00", "expiry_date": "2026-11-17" }  (15.9 ms)
+assistant: I’m sorry, but that item has already expired (expiry date 2026‑11‑17). I can’t record a sale for it.
