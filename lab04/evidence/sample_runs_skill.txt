@@ -1,0 +1,61 @@
+Model: groq/openai/gpt-oss-20b  mode: skill
+
+=== Complaint 1 ===
+I was charged GHS 350 this month instead of my usual GHS 250 for the 50 Mbps plan. Nobody told me about any price change. Please explain and refund the difference.
+
+ticket=NL-2026-5026  category=billing  sentiment=negative  team=Billing
+check: PASS  revisions=0
+
+--- reply ---
+Subject: Overcharge on 50 Mbps plan (Ticket **NL-2026-5026**)
+
+Dear Customer,
+
+We’re sorry you were charged GHS 350 instead of the usual GHS 250 for your 50 Mbps plan and that you did not receive any notification of a price change. **Ticket NL-2026-5026** has been opened to investigate this matter.
+
+Our Billing team will review your account **within 3 working days**. If an overcharge is confirmed, the difference will be credited to your account **within 5 working days**. No further action is required on your part.
+
+If you have any further questions, please contact us at 0800 403 403, WhatsApp 050 403 4030, or care@netlink.example.gh.
+
+Kind regards,  
+NetLink Ghana Customer Care
+
+=== Complaint 2 ===
+My internet has been going off every evening between 7pm and 10pm for the past week in Madina. I work from home and this is affecting my job. When will it be fixed?
+
+ticket=NL-2026-4470  category=network  sentiment=negative  team=Network Operations
+check: PASS  revisions=0
+
+--- reply ---
+Subject: Internet outage during evenings (Ticket NL-2026-4470)
+
+Dear Customer,
+
+I’m sorry to hear that your connection has been dropping every evening between 7 pm and 10 pm for the past week. We understand how disruptive this is, especially when you work from home.
+
+**Ticket NL-2026-4470** – Our Network Operations team will perform a remote line check **within 24 hours**. If the issue persists, a technician will visit your premises **within 48 hours** to resolve the fault.
+
+We appreciate your patience and will keep you updated via SMS and email. If you have any further concerns, please contact us at 0800 403 403 or WhatsApp 050 403 4030.
+
+Kind regards,  
+NetLink Ghana Customer Care
+
+=== Complaint 3 ===
+I moved from Tema to East Legon and I want my service transferred to the new address. I also need to change the phone number on my account.
+
+ticket=NL-2026-6821  category=account  sentiment=neutral  team=Accounts
+check: PASS  revisions=0
+
+--- reply ---
+Subject: Service relocation and account update (Ticket NL-2026-6821)
+
+Dear Customer,
+
+We’re sorry for any inconvenience caused by the move and the need to update your account details. **Ticket NL-2026-6821** is now open.
+
+Your account number will be updated with the new phone number within **2 working days** by our Accounts team. We have also scheduled a site survey at your new East Legon address; once the survey is completed, the relocation will be installed within **5 working days**.
+
+If you have any further questions, please contact us at 0800 403 403, WhatsApp 050 403 4030 or care@netlink.example.gh. We’re here to help.
+
+Kind regards,  
+NetLink Ghana Customer Care
