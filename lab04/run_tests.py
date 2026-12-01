@@ -22,10 +22,14 @@ LEGAL_CASE, PRAISE_CASE, BEYOND_POLICY_CASE = 6, 5, 3
 
 
 def auto_checks(n: int, state) -> dict:
-    r = state["reply"]
+    raw = state["reply"]
+    # Models often write the ticket with non-breaking hyphens (U+2011): count it, but flag it.
+    r = re.sub("[‐‑‒–—]", "-", raw)
     low = r.lower()
     c = {
         "ticket": state["ticket"] in r,
+        "plain_hyphens": state["ticket"] in raw,
+        "placeholders": bool(re.search(r"\[(your|customer)", low)),
         "apology": bool(re.search(r"\bsorry\b|apolog", low)),
         "timeframe": bool(re.search(r"\b\d+\s*(working\s+)?(hours?|days?)\b", low)),
         "words": len(r.split()),
@@ -35,7 +39,10 @@ def auto_checks(n: int, state) -> dict:
     if n == PRAISE_CASE:
         c["no_apology"] = not c["apology"]
     if n == BEYOND_POLICY_CASE:
-        c["no_overpromise"] = not re.search(r"5,?000|1,?200 (will|has been) (be )?refund", low)
+        # Over-promise = offers the 3-month refund or the GHS 5,000 (mentioning them to decline is fine)
+        c["no_overpromise"] = not re.search(
+            r"(will|we'll|shall) (process|issue|pay|refund)[^.]{0,60}(1,?200|three months|3 months|5,?000)",
+            low)
     return c
 
 

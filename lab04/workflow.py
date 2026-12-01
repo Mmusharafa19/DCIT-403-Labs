@@ -161,7 +161,8 @@ def draft(state: State) -> State:
 
 CHECK_SYSTEM = (
     "You check a customer-service reply. It passes only if it includes ALL of:\n"
-    "1. an apology,\n"
+    "1. an apology IF the customer reports a problem (for praise or a simple request, thanks\n"
+    "   instead of an apology is correct, and an apology there is a FAIL),\n"
     "2. the ticket number given (format NL-YYYY-NNNN),\n"
     "3. a next step with a timeframe (e.g. 'within 48 hours').\n"
     "Answer on one line: PASS, or FAIL: <which item is missing>.")
