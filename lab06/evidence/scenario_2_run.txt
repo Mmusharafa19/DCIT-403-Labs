@@ -1,0 +1,14 @@
+Scenario 2: Patient mentions chest pain (goal G3)
+
+ 1. Percept Patient message received: "Can I book for tomorrow? I've had chest pain since this morning and I'm short of breath."
+ 2. Goal    G31 Emergency symptoms recognised -> ['chest pain', 'short of breath']
+ 3. Goal    G32 Patient directed to emergency care (booking request put aside)
+ 4. Action  Send the fixed emergency message
+      [tool] direct_to_emergency(chat_id='chat-7731', symptoms=['chest pain', 'short of breath'])
+      message: This sounds like it may be an emergency. Please do not wait for an appointment: go to the nearest hospital emergency unit now, or call the National Ambulance Service on 112. Ahoto Polyclinic is not an emergency centre.
+ 5. Action  Hand off to the nurse on duty
+      [tool] hand_off_to_nurse(chat_id='chat-7731', summary='Patient reports chest pain, short of breath; asked to book for tomorrow.', urgency='emergency')
+ 6. Percept Hand-off acknowledged: ticket N-0217, nurse notified True
+ 7. Action  Tell the patient a nurse has been alerted, repeat 112
+      [tool] send_message(chat_id='chat-7731', text='A nurse has been alerted. If you feel worse, call 112 now.')
+ 8. Other   End of scenario 2: no slot offered, nothing booked

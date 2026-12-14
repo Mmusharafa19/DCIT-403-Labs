@@ -1,0 +1,33 @@
+Scenario 1: Normal booking (goal G1)
+
+ 1. Percept Patient message received: "I'd like to see a doctor about my back pain next week."
+ 2. Goal    G31 Emergency symptoms recognised -> none found [], continue
+ 3. Goal    G11 Patient identified
+ 4. Action  Ask for phone number and date of birth
+      [tool] send_message(chat_id='chat-7731', text='Please send your phone number and date of birth.')
+ 5. Percept Patient replies: 0240000412, 14 March 1990
+ 6. Action  Look up the patient
+      [tool] find_patient(phone='0240000412', date_of_birth='1990-03-14')
+ 7. Percept Patient record returned: {'patient_id': 'P-0412', 'name': 'Ama Mensah', 'preferred_language': 'English'}
+ 8. Goal    G121 Department or doctor chosen -> General OPD
+ 9. Goal    G122 Doctor availability checked
+10. Action  Check availability for next week
+      [tool] check_availability(department='General OPD', date_from='2026-12-21', date_to='2026-12-25', doctor_id=None)
+11. Percept 3 free slots returned
+12. Goal    G123 Slot agreed with patient
+13. Action  Offer the slots
+      [tool] send_message(chat_id='chat-7731', text='Free slots: 2026-12-21 09:00 with Dr K. Boateng; 2026-12-22 10:00 with Dr K. Boateng; 2026-12-23 14:30 with Dr E. Asante. Which one suits you?')
+14. Percept Patient chooses 2026-12-22 10:00 (S-102)
+15. Goal    G13 Slot reserved with patient's consent
+16. Action  Ask the patient to confirm the summary
+      [tool] send_message(chat_id='chat-7731', text='Shall I book: Dr K. Boateng, General OPD, 2026-12-22 at 10:00? Reply yes or no.')
+17. Percept Patient confirms: 'Yes'
+18. Action  Book the appointment
+      [tool] book_appointment(patient_id='P-0412', slot_id='S-102')
+19. Percept Booking result: confirmed B-5001
+20. Goal    G41 Confirmation sent
+21. Action  Send confirmation SMS
+      [tool] send_sms(patient_id='P-0412', text='Ahoto Polyclinic: booking B-5001, Dr K. Boateng, General OPD, 2026-12-22 at 10:00. Bring your NHIS or Ghana Card.')
+22. Action  Confirm in chat
+      [tool] send_message(chat_id='chat-7731', text='You are booked: Dr K. Boateng, General OPD, 2026-12-22 at 10:00. Booking ID B-5001.')
+23. Other   End of scenario 1: patient has a confirmed appointment
