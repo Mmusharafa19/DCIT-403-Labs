@@ -1,0 +1,32 @@
+User ama, preference loaded from memory.json: {'preferred_language': 'English'}
+
+You: What time does the lab open on Saturday?
+  [retrieved] opening_hours.md d=0.947
+  [retrieved] opening_hours.md d=0.978
+  [retrieved] lab_test_preparation.md d=1.291
+  [retrieved] appointments_and_visits.md d=1.354
+Agent: The laboratory opens at 8:00 am on Saturday. [opening_hours.md]
+
+You: What about Sunday?
+  (rewritten: What time does the lab open on Sunday?)
+  [retrieved] opening_hours.md d=0.943
+  [retrieved] opening_hours.md d=1.009
+  [retrieved] lab_test_preparation.md d=1.343
+  [retrieved] appointments_and_visits.md d=1.385
+Agent: The laboratory is closed on Sundays. [opening_hours.md]
+
+You: And the pharmacy?
+  (rewritten: What time does the pharmacy open on Saturday?)
+  [retrieved] opening_hours.md d=0.646
+  [retrieved] opening_hours.md d=0.859
+  [retrieved] services.md d=1.228
+  [retrieved] services.md d=1.326
+Agent: The pharmacy opens at 8:00 am on Saturday. [opening_hours.md]
+
+You: Do you have a dentist?
+  [retrieved] appointments_and_visits.md d=1.382
+  [retrieved] services.md d=1.475
+  [retrieved] services.md d=1.527
+  [retrieved] opening_hours.md d=1.602
+Agent: I don't have that information. Please call the clinic.
+

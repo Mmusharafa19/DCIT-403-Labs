@@ -1,0 +1,7 @@
+Chunk size 500, overlap 100
+  appointments_and_visits.md     999 chars -> 3 chunks
+  lab_test_preparation.md       1011 chars -> 3 chunks
+  nhis.md                       1043 chars -> 3 chunks
+  opening_hours.md               900 chars -> 2 chunks
+  services.md                   1211 chars -> 3 chunks
+14 chunks stored

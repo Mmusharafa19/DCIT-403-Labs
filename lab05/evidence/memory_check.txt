@@ -1,0 +1,3 @@
+Refused: Not allowed to store 'nhis_number' (see notes.md)
+kwame preference: {'preferred_language': 'Twi'}
+Yɛwɔ adwumayɛ no mu, pharmacy no bɛyɛ adwuma da Sunday no, 10:00am kɔ 2:00pm mu, na ɛyɛ adwumakuw no ho adwumayɛ. [opening_hours.md]
