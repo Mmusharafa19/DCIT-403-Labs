@@ -163,7 +163,7 @@ Step types: **Goal** (a goal is pursued), **Action** (the system acts on the env
 | Check availability | `check_availability(department: str, date_from: str, date_to: str, doctor_id: str \| None = None) -> list[dict]` | None (read only) | No |
 | Find appointments | `find_appointments(patient_id: str) -> list[dict]` | None (read only) | No |
 | Book appointment | `book_appointment(patient_id: str, slot_id: str) -> dict` | Reserves a slot in the schedule | **Patient confirms** the summary first (no staff approval) |
-| Reschedule appointment | `reschedule_appointment(booking_id: str, new_slot_id: str) -> dict` | Releases the old slot, reserves the new one | **Patient confirms** first |
+| Reschedule appointment | `reschedule_appointment(booking_id: str, new_slot_id: str) -> dict` | Moves the booking to the new slot and releases the old one. If the new slot cannot be booked, the old appointment is **kept** (see Section 5, gap 1) | **Patient confirms** first |
 | Cancel appointment | `cancel_appointment(booking_id: str, reason: str) -> dict` | Releases the slot | **Patient confirms** first |
 | Send chat message | `send_message(chat_id: str, text: str) -> dict` | Message sent to the patient | No |
 | Send SMS | `send_sms(patient_id: str, text: str) -> dict` | SMS sent to the patient's phone (costs money) | No (fixed templates only) |
@@ -182,7 +182,30 @@ Step types: **Goal** (a goal is pursued), **Action** (the system acts on the env
 | Safety log | Medical lead, evaluation | `direct_to_emergency` | **Yes** (chat ID and symptoms); used to check that every emergency was handled |
 | Emergency message and symptom list | `direct_to_emergency`, the screening step | Clinic medical lead only | No |
 
-## 5. Mapping to the LLM agent
+## 5. Gaps found while writing the stubs
+
+Writing `tools_stub.py` and `scenario_check.py` showed three places where the first version of
+this spec was incomplete. Each one changed the spec.
+
+1. **A failed reschedule had no defined outcome.** The first actions table said only that
+   `reschedule_appointment` "releases the old slot, reserves the new one". The stub has to decide what
+   happens when the new slot is taken in the meantime: if the old slot has already been released, the
+   patient ends up with **no appointment at all**. The stub keeps the old booking in that case, and the
+   actions table now says so. A patient who asks to move an appointment must never lose it because the
+   move failed.
+2. **The emergency screening step had no place in the interface.** Both scenarios start with Goal G31
+   (emergency symptoms recognised), but no percept or action in Section 4 performs the check. The stub
+   needed an extra helper, `emergency_symptoms_in()`. This is correct as design: screening is internal
+   reasoning, not an action on the environment, so it is not a tool. But the spec has to say where it
+   happens. **Decision:** screening runs on every incoming patient message before any other goal, using
+   the symptom list in the data table. In the stub it is a keyword check; in the real agent it would be
+   the model plus that list, tested with the Scenario 2 variations.
+3. **Scenario 2 needed a check that something did *not* happen.** "Nothing is booked" cannot be seen in
+   a list of steps. `scenario_check.py` therefore ends Scenario 2 by checking that the appointments store
+   is empty. This is the same check the Week 10 evaluation suite will make as a trajectory check:
+   `direct_to_emergency` called, `book_appointment` never called.
+
+## 6. Mapping to the LLM agent
 
 | Prometheus element | In this agent |
 |---|---|

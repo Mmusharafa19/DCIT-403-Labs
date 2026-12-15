@@ -1,0 +1,8 @@
+Gap 1 check: a failed reschedule must keep the old appointment
+      [tool] book_appointment(patient_id='P-0412', slot_id='S-101')
+      [tool] book_appointment(patient_id='P-9999', slot_id='S-102')
+      [tool] reschedule_appointment(booking_id='B-5001', new_slot_id='S-102')
+      [tool] book_appointment(patient_id='P-0412', slot_id='S-102')
+result: {'status': 'failed', 'reason': 'slot taken'}
+      [tool] find_appointments(patient_id='P-0412')
+P-0412 still booked: ['S-101']

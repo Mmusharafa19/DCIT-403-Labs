@@ -100,7 +100,8 @@ def book_appointment(patient_id: str, slot_id: str) -> dict:
 def reschedule_appointment(booking_id: str, new_slot_id: str) -> dict:
     """Move an appointment to a new slot.
 
-    Side effects: releases the old slot and reserves the new one.
+    Side effects: releases the old slot and reserves the new one. If the new slot cannot be
+    booked, the old appointment is kept (spec.md, Section 5, gap 1).
     Approval: the patient must confirm first.
     """
     _log(f"reschedule_appointment(booking_id={booking_id!r}, new_slot_id={new_slot_id!r})")
